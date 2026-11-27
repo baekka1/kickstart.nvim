@@ -9,4 +9,8 @@ vim.opt_local.autoindent = true
 vim.opt_local.smartindent = false
 vim.opt_local.cindent = false
 vim.opt_local.indentexpr = ''
+
+-- Enable spell checking for English
+vim.opt_local.spell = true
+vim.opt_local.spelllang = 'en_us'
 vim.opt_local.indentkeys:remove ':'
