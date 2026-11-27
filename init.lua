@@ -170,8 +170,22 @@ vim.o.list = true
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
 -- Set max line width to 80
-vim.opt.textwidth = 80
+-- vim.opt.textwidth = 80
 
+-- Override global hard-wrapping for Markdown files: use soft-wrapping at word boundaries with preserved indentation
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { 'markdown', 'text', 'gitcommit' },
+  callback = function()
+    -- vim.opt_local.textwidth = 0
+    -- vim.opt_local.wrap = true
+    -- vim.opt_local.linebreak = true
+    -- vim.opt_local.breakindent = true
+
+    -- Enable spell check
+    vim.opt_local.spell = true
+    vim.opt_local.spelllang = 'en_us'
+  end,
+})
 -- Keep cursor shape the same
 vim.opt.guicursor = ''
 
@@ -207,6 +221,9 @@ vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagn
 
 -- Open/close Neotree
 vim.keymap.set('n', '<leader>e', ':Neotree toggle<CR>', { noremap = true, silent = true })
+
+-- Open/close Zen Mode
+vim.keymap.set('n', '<leader>z', ':ZenMode<CR>', { noremap = true, silent = true, desc = 'Toggle Zen Mode' })
 
 -- Accept bracket behavoir
 vim.keymap.set('i', '<Tab>', function()
@@ -1111,6 +1128,7 @@ require('lazy').setup({
   require 'kickstart.plugins.neo-tree',
   require 'kickstart.plugins.gitsigns', -- adds gitsigns recommend keymaps
   require 'kickstart.plugins.obsidian',
+  require 'kickstart.plugins.zen-mode',
 
   -- NOTE: The import below can automatically add your own plugins, configuration, etc from `lua/custom/plugins/*.lua`
   --    This is the easiest way to modularize your config.
