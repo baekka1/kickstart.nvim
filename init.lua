@@ -171,6 +171,10 @@ vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
 -- Set max line width to 80
 -- vim.opt.textwidth = 80
+--
+-- Wrap at whole words instead of cutting words in half (applies to all windows, including Zen Mode)
+vim.opt.linebreak = true
+vim.opt.breakindent = true
 
 -- Override global hard-wrapping for Markdown files: use soft-wrapping at word boundaries with preserved indentation
 vim.api.nvim_create_autocmd('FileType', {
